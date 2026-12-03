@@ -1,18 +1,43 @@
-import { translations } from "./translations.js";
+import {translations} from  "./translations.js"
+
+let selectedLanguage = localStorage.getItem("language") || "uz"
 
 const elements = document.querySelectorAll("[data-key]");
-const defaultLanguage = "uz";
-const currentLanguage = localStorage.getItem("language");
-const selectedLanguage = currentLanguage || defaultLanguage;
 
-window.addEventListener("DOMContentLoaded", () => {
+
+function translatePage(lang) {
   elements.forEach((element) => {
-    const key = element.getAttribute("data-key");
-    const translation = translations?.[selectedLanguage] && 
-    translations?.[selectedLanguage]?.[key]
+    let key = element.getAttribute("data-key")
+    const translation = translations?.[lang]?.[key]
 
-    if (translation) {
+    if(!!translation) {
       element.textContent = translation
     }
   })
+}
+
+const langButton = document.querySelector(".lang-button")
+const languageDropdown = document.querySelector(".language-dropdown")
+
+langButton.addEventListener("click", () => {
+  languageDropdown.classList.toggle("active")
 })
+
+window.addEventListener("click", (e) => {
+  if(!langButton.contains(e.target)) {
+    languageDropdown.classList.remove("active")
+  }
+})
+
+const tarjimaTugmalar = document.querySelectorAll("[data-lang]");
+
+tarjimaTugmalar.forEach((tugma) => {
+  tugma.addEventListener("click", () => {
+   const language =  tugma.getAttribute("data-lang");
+    if(!!language) {
+      localStorage.setItem("language", language)
+      translatePage(language)
+    }
+  })
+})
+translatePage(selectedLanguage)

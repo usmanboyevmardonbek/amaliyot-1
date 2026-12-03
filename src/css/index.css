@@ -31,3 +31,19 @@
   visibility: visible;
 }
 
+.language-dropdown {
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.language-dropdown.active {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  
+
+}
+ 
+

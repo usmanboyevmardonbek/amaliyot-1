@@ -60,7 +60,27 @@
             </ul>
           </nav>
 
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-5">
+            <div class="relative">
+              <button
+                class="cursor-pointer lang-button"
+                data-lucide="languages"
+              ></button>
+
+              <ul class="px-3 py-1.5 absolute left-1/2 translate-x-[-50%] language-dropdown">
+                <li>
+                  <button data-lang="uz" class="px-2 py-2 bg-gray-200  cursor-pointer">
+                    Uz
+                  </button>
+                </li>
+                <li>
+                  <button data-lang="en" class="px-2 py-2 bg-gray-200  cursor-pointer">
+                    En
+                  </button>
+                </li>
+              </ul>
+            </div>
+
             <a
               href="#"
               class="flex items-center md:bg-black bg-white rounded-lg px-3 py-3 cursor-pointer gap-3 active:bg-gray-300"
@@ -74,7 +94,9 @@
                 data-key="your_card"
               ></p>
             </a>
-            <button class="md:hidden active:bg-gray-300 md:active:bg-none burger-button cursor-pointer">
+            <button
+              class="md:hidden active:bg-gray-300 md:active:bg-none burger-button cursor-pointer"
+            >
               <i data-lucide="menu"></i>
             </button>
           </div>
@@ -100,8 +122,35 @@
           </button>
         </div>
       </div>
+      <nav>
+        <ul class="flex flex-col px-3 py-3 gap-5 mt-2">
+          <li>
+            <a href="#" data-key="about" class="font-google capitalize"></a>
+          </li>
+          <li>
+            <a
+              href="#"
+              data-key="collections"
+              class="font-google capitalize"
+            ></a>
+          </li>
+          <li>
+            <a href="#" data-key="projects" class="font-google capitalize"></a>
+          </li>
+          <li>
+            <a href="#" data-key="campaigns" class="font-google capitalize"></a>
+          </li>
+          <li>
+            <a href="#" data-key="blog" class="font-google capitalize"></a>
+          </li>
+        </ul>
+      </nav>
     </div>
-    <main></main>
+    <main>
+      <div class="container">
+        <h1 data-key="title" class="font-google-sans capitalize text-center text-8xl mt-10  font-semibold"></h1>
+      </div>
+    </main>
     <footer></footer>
 
     <!-- Development version -->

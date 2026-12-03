@@ -18,3 +18,5 @@ burgerMenuMask.addEventListener("click", () => {
     burgerMenuMask.classList.remove("active")
 })
 
+
+
